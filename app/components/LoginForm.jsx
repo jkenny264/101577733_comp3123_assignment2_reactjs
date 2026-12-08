@@ -40,6 +40,8 @@ export default function LoginForm() {
 
     } catch (error) {
       setError("Unable to login. Please try again.");
+      alert("Incorrect email or password.");
+
     } finally {
       setLoading(false);
     }
