@@ -1,3 +1,4 @@
+import EditEmployeeForm from "@/app/components/EditEmployeeForm";
 import EmployeeDetails from "@/app/components/EmployeeDetails";
 import NavBar from "@/app/components/NavBar";
 
@@ -13,7 +14,7 @@ export default async function EmployeeEditPage({ params }) {
     <main className="mx-auto min-h-screen max-w-7xl px-6 py-10">
       <NavBar />
 
-      <EmployeeDetails employeeId={employeeId} />
+      <EditEmployeeForm employeeId={employeeId} />
     </main>
   );
 }
