@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import { getEmployeeById } from "@/app/services/authService";
+import { getEmployeeById } from "@/app/services/employeeService";
 
 import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";

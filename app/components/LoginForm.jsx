@@ -10,50 +10,50 @@ import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";
 
 export default function LoginForm() {
-    const router = useRouter();
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const INITIAL_VALUES = {
-        email: '',
-        password: ''
-    }
-    const onChangeValue = (e) => {
-        setData({
-            ...data,
-            [e.target.name]: e.target.value
-        });
-    }
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const INITIAL_VALUES = {
+    email: '',
+    password: ''
+  }
+  const onChangeValue = (e) => {
+    setData({
+      ...data,
+      [e.target.name]: e.target.value
+    });
+  }
 
-    const onSubmitForm = async (e) => {
-      e.preventDefault();
+  const onSubmitForm = async (e) => {
+    e.preventDefault();
 
-      try {
-        setLoading(true);
-        setError("");
+    try {
+      setLoading(true);
+      setError("");
 
-        const response = await login(data.email, data.password);
-        localStorage.setItem("token", response.token);
+      const response = await login(data.email, data.password);
+      localStorage.setItem("token", response.token);
 
-        router.push("/employees");
-
-
-
-      } catch (error) {
-        setError("Unable to login. Please try again.");
-      } finally {
-        setLoading(false);
-      }
+      router.push("/employees");
 
 
 
-        
+    } catch (error) {
+      setError("Unable to login. Please try again.");
+    } finally {
+      setLoading(false);
     }
 
-    const onResetForm = (e) => {
-        e.preventDefault();
-        setData(INITIAL_VALUES);
-    }   
-    const [data, setData] = useState(INITIAL_VALUES);
+
+
+
+  }
+
+  const onResetForm = (e) => {
+    e.preventDefault();
+    setData(INITIAL_VALUES);
+  }
+  const [data, setData] = useState(INITIAL_VALUES);
 
   return (
     <div>
@@ -86,14 +86,14 @@ export default function LoginForm() {
         />
         <br />
         <br />
-        <button type="submit" 
-        className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600"
-        onClick={onSubmitForm}>
+        <button type="submit"
+          className="bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600"
+          onClick={onSubmitForm}>
           Login
         </button>
         <button type="reset"
-         className="bg-gray-500 text-white p-2 rounded-md hover:bg-gray-600"
-         onClick={onResetForm}>
+          className="bg-gray-500 text-white p-2 rounded-md hover:bg-gray-600"
+          onClick={onResetForm}>
           Reset
         </button>
       </form>

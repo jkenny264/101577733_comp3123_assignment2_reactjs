@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { useEffect, useState } from "react";
 
-import { getEmployees } from "@/app/services/authService";
+import { getEmployees } from "@/app/services/employeeService";
 
 import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";
@@ -83,6 +83,12 @@ export default function EmployeeList() {
 
 
       </table>
+            <Link
+        href={`/employees/add`}
+      >
+        Create New Employee -
+        Click Here
+      </Link>
 
     </div>
   );
