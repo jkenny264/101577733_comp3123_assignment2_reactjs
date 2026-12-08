@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { getEmployeeById, deleteEmployee } from "@/app/services/employeeService";
+import { useRouter } from "next/navigation";
 
-import { getEmployeeById } from "@/app/services/employeeService";
 
 import Loading from "./Loading";
 import ErrorMessage from "./ErrorMessage";
@@ -13,6 +14,7 @@ export default function EmployeeDetails({ employeeId }) {
   const [employee, setEmployee] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const router = useRouter();
 
   useEffect(() => {
     let active = true;
@@ -52,6 +54,21 @@ export default function EmployeeDetails({ employeeId }) {
   if (!employee) {
     return <ErrorMessage message="Employee not found." />;
   }
+
+  const onDeleteEmployee = async () => {
+    if (!confirm("Are you sure you want to delete this employee?")) {
+      return;
+    }
+
+    try {
+      await deleteEmployee(employeeId);
+
+      router.push("/employees");
+
+    } catch (error) {
+      alert("Unable to delete employee.");
+    }
+  };
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -121,6 +138,14 @@ export default function EmployeeDetails({ employeeId }) {
               Date of Joining: {new Date(employee.date_of_joining).toLocaleDateString()}
             </p>
           </section>
+
+          <button
+            type="button"
+            className="bg-red-500 text-black p-2 rounded-md border"
+            onClick={onDeleteEmployee}
+          >
+            Delete Employee
+          </button>
 
         </div>
       </div>
